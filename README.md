@@ -41,21 +41,22 @@ Response). That is a real, private pilot - contractor to the one granting agency
 
 ## Why this is credible
 
-- **OC4IDS** is co-developed by the Open Contracting Partnership and CoST,
-  endorsed by the G20, supported by the World Bank, and already built into
-  national systems (Ukraine's DREAM reconstruction platform, Indonesia, Ghana,
-  Honduras).
-- **Peppol** has ~1.4M connected organisations across 98 countries; AU and NZ
-  already mandate it (PINT A-NZ, Trans-Tasman, with the ATO and MBIE as
-  Authorities).
+- **OC4IDS** is co-developed by the Open Contracting Partnership, CoST and Open
+  Data Services; it implements the CoST disclosure approach (G20-endorsed,
+  World Bank-supported) and is already built into national systems (Ukraine's
+  DREAM reconstruction platform, Indonesia, Ghana, Honduras).
+- **Peppol** has ~1.4M connected organisations across 98 countries; AU and NZ run
+  it as their e-invoicing framework (PINT A-NZ, Trans-Tasman, with the ATO and MBIE
+  as Authorities).
 
 ## The trust answer
 
 The obvious objection is *"why trust self-reported contractor data?"* The answer
 is structural: on the sender side the data is identity-bound, audited, and traces
 to systems of record; on the transport side Peppol adds verified-sender PKI and
-non-repudiation. That is most of what assurance regimes exist to provide,
-delivered by construction rather than by manual audit after the fact.
+non-repudiation. That is the provenance and integrity layer assurance regimes
+rely on, delivered by construction rather than after-the-fact manual audit, and
+complementary to substantive assurance rather than a replacement for it.
 
 ## Who owns what
 
@@ -80,6 +81,18 @@ body. Being precise about this is part of the honest-coalition story.
 | [`IMPLEMENTATION-PLAN.md`](IMPLEMENTATION-PLAN.md) | The milestone-by-milestone plan for building the reference proof |
 | [`proof/`](proof/) | Reference-binding implementation: validate a bare OC4IDS package, wrap it for Peppol, transmit over AS4, capture the MLR receipt |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How OCP, CoST, OpenPeppol, Peppol Authorities, and agencies can engage |
+
+## Run the proof
+
+The reference proof under [`proof/`](proof/) validates, wraps, and (mock-)transmits
+a bare OC4IDS package end to end:
+
+```bash
+cd proof && uv sync
+uv run oc4ids-peppol validate examples/oc4ids-project-package.example.json
+```
+
+See [`proof/README.md`](proof/README.md) for wrap/send and the full workflow.
 
 ## Engaging with this proposal
 

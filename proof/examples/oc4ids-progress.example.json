@@ -21,7 +21,7 @@
       "sector": ["transport"],
       "contractingProcesses": [
         {
-          "id": "cp-1",
+          "id": "ocds-EXAMPLE-0001",
           "summary": {
             "ocid": "ocds-EXAMPLE-0001",
             "nature": ["construction"],

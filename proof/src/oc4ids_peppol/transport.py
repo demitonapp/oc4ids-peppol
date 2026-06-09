@@ -11,13 +11,32 @@ cooperating access point exists.
 
 from __future__ import annotations
 
+import hashlib
+import json
 from dataclasses import dataclass
-from typing import Protocol
+from datetime import datetime
+from typing import Any, Protocol
 
 from . import doctype as dt
 from .envelope import unwrap
-from .mlr import Mlr, mlr_for
+from .mlr import REJECTED, Mlr, mlr_for
 from .validate import validate_package
+
+
+def _parse_dt(value: Any) -> datetime | None:
+    """Parse an ISO-8601 timestamp (accepting a trailing Z) into an aware datetime."""
+    if not isinstance(value, str):
+        return None
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+def _payload_hash(package: dict[str, Any]) -> str:
+    return hashlib.sha256(
+        json.dumps(package, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
 
 
 class DoctypeNotSupported(RuntimeError):
@@ -50,9 +69,11 @@ class MockTransport:
         # Default: the agency advertises exactly this binding's doctype. An empty
         # set is honoured (an agency that advertises nothing), not replaced.
         self._supported = {dt.DOCUMENT_ID} if supported_doctypes is None else supported_doctypes
-        # uri -> Mlr (idempotency); project id -> latest publishedDate (supersession).
-        self._seen_uri: dict[str, Mlr] = {}
-        self._latest_published: dict[str, str] = {}
+        # (uri, payload-hash) -> Mlr for idempotency: a duplicate is the SAME uri AND
+        # the SAME content, so a corrected resend on the same uri is not blocked.
+        self._seen: dict[tuple[str, str], Mlr] = {}
+        # project id -> latest accepted publishedDate (supersession).
+        self._latest_published: dict[str, datetime] = {}
 
     def supports(self, document_id: str) -> bool:
         return document_id in self._supported
@@ -70,36 +91,35 @@ class MockTransport:
         # Corner C3: message received intact.
         transport_ack = True
 
-        uri = package.get("uri", "")
-        # Idempotency: a re-sent identical package returns the original MLR.
-        if uri in self._seen_uri:
+        # Idempotency: re-sending an identical package (same uri AND content) returns
+        # the original MLR (binding spec 10).
+        key = (package.get("uri", ""), _payload_hash(package))
+        if key in self._seen:
             return TransportReceipt(
-                transport_ack=transport_ack, mlr=self._seen_uri[uri], duplicate=True
+                transport_ack=transport_ack, mlr=self._seen[key], duplicate=True
             )
 
-        # Supersession: publishedDate must be strictly increasing per project.
-        projects = package.get("projects") or []
-        published = package.get("publishedDate", "")
-        if len(projects) == 1:
-            pid = projects[0].get("id", "")
-            prior = self._latest_published.get(pid)
-            if prior is not None and published <= prior:
-                mlr = Mlr(
-                    status="RE",
-                    reason=(
-                        f"publishedDate {published!r} not greater than the latest held "
-                        f"{prior!r} for project {pid!r} (binding spec 10)"
-                    ),
-                )
-                self._seen_uri[uri] = mlr
-                return TransportReceipt(transport_ack=transport_ack, mlr=mlr)
-
-        # Corner C4: receiver reference validation -> MLR.
+        # Corner C4: receiver reference validation FIRST (binding spec 7, 8).
         result = validate_package(package)
         mlr = mlr_for(result)
 
-        self._seen_uri[uri] = mlr
+        # Supersession applies only to an accepted single-project snapshot, and
+        # compares parsed timestamps, not raw strings (binding spec 10).
+        projects = package.get("projects") or []
         if mlr.accepted and len(projects) == 1:
-            self._latest_published[projects[0].get("id", "")] = published
+            pid = projects[0].get("id", "")
+            published = _parse_dt(package.get("publishedDate"))
+            prior = self._latest_published.get(pid)
+            if published is not None and prior is not None and published <= prior:
+                mlr = Mlr(
+                    status=REJECTED,
+                    reason=(
+                        f"publishedDate not greater than the latest held value for "
+                        f"project {pid!r} (binding spec 10)"
+                    ),
+                )
+            elif published is not None:
+                self._latest_published[pid] = published
 
+        self._seen[key] = mlr
         return TransportReceipt(transport_ack=transport_ack, mlr=mlr)

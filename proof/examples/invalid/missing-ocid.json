@@ -22,7 +22,7 @@
       ],
       "contractingProcesses": [
         {
-          "id": "cp-1",
+          "id": "cp-local-1",
           "summary": {
             "nature": [
               "construction"

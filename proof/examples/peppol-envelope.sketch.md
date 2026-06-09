@@ -71,7 +71,7 @@ resolve.
 - **Message Level Response** (business layer): map OC4IDS schema validity into the
   MLR result so `accepted` means *schema-valid and received*, and `rejected`
   carries the validation errors. This is open question 5.4 in the
-  [spec](../spec/concept-spec.md).
+  [spec](../../spec/concept-spec.md).
 
 ## What is deliberately unsettled
 

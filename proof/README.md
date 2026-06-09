@@ -26,7 +26,7 @@ uv run oc4ids-peppol send examples/oc4ids-project-package.example.json \
     --sender 00000000000 --receiver 11111111111
 ```
 
-`send` returns the Transport Acknowledgement and the MLR (`AB` accepted / `RE`
+`send` returns the Transport Acknowledgement and the MLR (`AP` accept / `RE`
 rejected). Add `--unsupported` to simulate an agency that has not advertised the
 document type in its SMP (a deterministic pre-send refusal, binding spec 6).
 
@@ -40,7 +40,7 @@ document type in its SMP (a deterministic pre-send refusal, binding spec 6).
 | **M4 - pilot** | pending | needs a cooperating real access point; `MockTransport` stands in until then |
 
 The validator runs the standard's own checks against the **pinned vendored
-schema** (`schema/oc4ids/0.9.5/`, see its `SOURCE.md`). `accepted` (AB) asserts
+schema** (`schema/oc4ids/0.9.5/`, see its `SOURCE.md`). `accepted` (`AP`) asserts
 *received and schema-valid + binding-conformant* only - never assurance
 (binding spec 7, 9, 11).
 
@@ -80,6 +80,9 @@ silently drift out of OC4IDS conformance.
 
 - The payload-form decision is Route A (carry OC4IDS JSON natively); the document
   is a standalone Peppol document type, not an invoice (binding spec 4.1).
+- The wire artifact uses the **base64-in-XML** JSON-in-SBDH convention, chosen here
+  as the simplest self-contained single-file path. The binding spec's default is a
+  separate MIME payload part (binding spec 4.1); that is deferred for the proof.
 - All Peppol document-type / process identifiers are **placeholders** until issued
   through a Peppol Authority (binding spec 5).
 - `MockTransport` is a simulator. A real `AccessPointTransport` implements the same

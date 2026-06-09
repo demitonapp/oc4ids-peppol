@@ -40,3 +40,11 @@ jobs:
             echo "validating $f"
             uv run oc4ids-peppol validate "$f"
           done
+
+      - name: Exercise the cove engine (libcoveoc4ids) against the standard's own tool
+        run: |
+          set -e
+          for f in examples/*.json; do
+            echo "cove-validating $f"
+            uv run --extra cove oc4ids-peppol validate "$f" --engine cove
+          done

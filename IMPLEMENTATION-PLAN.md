@@ -121,9 +121,9 @@ binding spec (section 8) and the Demiton emission path both require.
    (`valid: bool`, `errors: [...]`, `warnings: [...]`, `oc4ids_version`). Add
    binding-level MUST checks on top of schema validation:
    - exactly one project (single-prime, section 4.2);
-   - `version == "0.9.5"`;
+   - `version == "0.9"` (major.minor; `"0.9.5"` is the doctype TypeVersion, not the in-payload version);
    - a present `contractingProcesses[*].summary.ocid` (section 4.3);
-   - if `status == "completed"`, a populated `completion` object (section 4.4);
+   - if `status == "completion"`, a populated `completion` object (section 4.4);
    - reject non-schema fields such as a `completion.costOverrun` (a real footgun -
      OC4IDS has no such field; section 4.4).
 5. **CLI `validate` subcommand.** `oc4ids-peppol validate path.json [--json]`,
@@ -223,7 +223,7 @@ Peppol Authority can act on.
    proof" summary - the thing you put in front of co-authors.
 3. A conformance test vector set (valid + invalid OC4IDS packages with expected
    MLR outcomes) others can run against their own implementations.
-4. Feed learnings back into `spec/binding-spec.md` (resolve section 15 open questions
+4. Feed learnings back into `spec/binding-spec.md` (resolve section 16 open questions
    that the pilot settles; mark the rest still-open).
 
 ### Definition of done (M4)

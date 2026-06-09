@@ -19,7 +19,9 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
-from jsonschema import Draft7Validator
+import json
+
+from jsonschema import Draft7Validator, FormatChecker
 
 from . import OC4IDS_PACKAGE_VERSION
 from . import schema_loader
@@ -57,17 +59,30 @@ class ValidationResult:
 
 def _schema_errors(package: dict[str, Any]) -> list[str]:
     validator = Draft7Validator(
-        schema_loader.package_schema(), registry=schema_loader.registry()
+        schema_loader.package_schema(),
+        registry=schema_loader.registry(),
+        format_checker=FormatChecker(),
     )
     out: list[str] = []
-    for e in sorted(validator.iter_errors(package), key=lambda e: list(e.path)):
+    # Sort by a string-coerced path so mixed array-index / object-key paths never
+    # raise TypeError (int vs str) when ordering errors.
+    for e in sorted(validator.iter_errors(package), key=lambda e: [str(p) for p in e.path]):
         loc = "/".join(str(p) for p in e.path) or "(root)"
         out.append(f"{loc}: {e.message}")
     return out
 
 
 def _cove_errors(package: dict[str, Any]) -> tuple[list[str], list[str]]:
-    """Delegate to libcoveoc4ids if available. Returns (errors, warnings)."""
+    """Delegate to libcoveoc4ids if available. Returns (errors, warnings).
+
+    libcoveoc4ids reports schema failures in ``validation_errors`` (each a
+    ``[json_message, [{path, value}, ...]]`` pair) but reports CLOSED-codelist
+    violations separately in ``additional_closed_codelist_values`` and OPEN-codelist
+    values in ``additional_open_codelist_values``. We surface closed-codelist
+    violations as errors (this binding treats them as fatal) and open-codelist
+    values as warnings, so the cove engine matches what the standard's own tool
+    actually checks.
+    """
     try:
         from libcoveoc4ids.api import oc4ids_json_output  # type: ignore
     except ImportError as exc:  # pragma: no cover - optional dependency
@@ -75,10 +90,30 @@ def _cove_errors(package: dict[str, Any]) -> tuple[list[str], list[str]]:
             "engine='cove' requires the optional 'libcoveoc4ids' dependency "
             "(pip install 'oc4ids-peppol[cove]')"
         ) from exc
+
     result = oc4ids_json_output(json_data=package)  # pragma: no cover
-    val = result.get("validation_errors", [])
-    errs = [str(v[0]) if isinstance(v, (list, tuple)) else str(v) for v in val]
-    warns = [str(w) for w in result.get("additional_checks", [])]
+    errs: list[str] = []
+    warns: list[str] = []
+
+    for v in result.get("validation_errors", []):  # pragma: no cover
+        msg = v[0] if isinstance(v, (list, tuple)) else v
+        try:
+            msg = json.loads(msg).get("message", msg)
+        except (TypeError, ValueError):
+            pass
+        path = ""
+        if isinstance(v, (list, tuple)) and len(v) > 1 and v[1]:
+            first = v[1][0]
+            path = first.get("path", "") if isinstance(first, dict) else ""
+        errs.append(f"{path}: {msg}" if path else str(msg))
+
+    for path, info in (result.get("additional_closed_codelist_values") or {}).items():  # pragma: no cover
+        values = info.get("values", info) if isinstance(info, dict) else info
+        errs.append(f"{path}: value(s) {values} not in the closed codelist")
+    for path in (result.get("additional_open_codelist_values") or {}):  # pragma: no cover
+        warns.append(f"{path}: value not in the open codelist")
+    warns.extend(str(w) for w in result.get("additional_checks", []))  # pragma: no cover
+
     return errs, warns
 
 
@@ -103,16 +138,19 @@ def _binding_errors(package: dict[str, Any]) -> list[str]:
 
     project = projects[0]
 
-    # ocid linkage (binding spec 4.3)
-    ocids = [
-        cp.get("summary", {}).get("ocid")
-        for cp in project.get("contractingProcesses", [])
-        if isinstance(cp, dict)
-    ]
-    if not any(ocids):
+    # ocid linkage (binding spec 4.3). OC4IDS records the OCID in
+    # contractingProcesses[].id (its canonical home) and may also carry it in
+    # summary.ocid. Require an OCID (ocds-... prefix) in at least one of them.
+    ocids: list[Any] = []
+    for cp in project.get("contractingProcesses", []):
+        if isinstance(cp, dict):
+            ocids.append(cp.get("id"))
+            ocids.append(cp.get("summary", {}).get("ocid"))
+    if not any(isinstance(o, str) and o.startswith("ocds-") for o in ocids):
         errs.append(
-            "projects/0/contractingProcesses: at least one summary.ocid is required "
-            "to link the delivery record to the published procurement (binding spec 4.3)"
+            "projects/0/contractingProcesses: an OCID (ocds-... prefix) is required in "
+            "contractingProcesses[].id or summary.ocid to link the delivery record to "
+            "the published procurement (binding spec 4.3)"
         )
 
     # status codelist (schema also enforces, but give a binding-level message)

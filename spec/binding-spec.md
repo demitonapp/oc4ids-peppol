@@ -48,13 +48,13 @@ document type their SMP advertises.
   C1 ──assemble──► [ bare OC4IDS project package, schema-valid ]
         │
   C2 ──wrap──────► [ SBDH header + payload part (application/json) ]
-        │  AS4, signed + encrypted, four-corner
+        │  AS4, signed, TLS between access points, four-corner
         ▼
   C3 ──ack───────► Transport Acknowledgement  ───────────────► C1
         │
   C4 ──validate──► libcoveoc4ids: schema + codelists + checks
         │
-  C4 ──respond───► Message Level Response (AB accepted | RE rejected) ─► C1
+  C4 ──respond───► Message Level Response (AP accept | RE reject) ─► C1
 ```
 
 ## 4. The business payload: a bare OC4IDS project package
@@ -134,8 +134,9 @@ adds these MUST/SHOULD constraints on top of the schema:
 The project MUST carry the agency's existing OCDS `ocid` so the delivery record
 binds to the procurement record the agency already published. Concretely:
 
-- `projects[0].contractingProcesses[*].summary.ocid` MUST be present and MUST
-  equal an `ocid` the receiving agency recognises.
+- The OCID MUST be carried in `projects[0].contractingProcesses[*].id` (OC4IDS's
+  canonical home for the OCID) and SHOULD also be set in `summary.ocid`. At least
+  one MUST be present and MUST equal an `ocid` the receiving agency recognises.
 - Where multiple contracting processes rolled up into one delivered asset, all
   their `ocid`s SHOULD appear as separate `contractingProcesses` entries.
 
@@ -238,18 +239,22 @@ Two distinct signals, both required:
 2. **Message Level Response** (business layer). C4 returns it after validation
    (section 8). This is the contractor's machine-readable proof of *acceptance*.
 
-The MLR result is mapped from validation outcome:
+The MLR result is mapped from validation outcome. The status codes are the
+UN/CEFACT code list 4343 (UNCL4343) subset used by the Peppol BIS Message Level
+Response (transaction T71):
 
 | Validation outcome | MLR status | Meaning to C1 |
 |---|---|---|
-| Schema-valid, all binding MUSTs met | **AB** (Accepted) | Received and accepted as a conformant delivery disclosure |
-| Schema-invalid, or a binding MUST unmet | **RE** (Rejected) | Not accepted; response carries the validation error list |
-| Received but agency defers business sign-off | **AP** (Accepted with conditions) / pending | Received and schema-valid; agency review pending |
+| Schema-valid, all binding MUSTs met | **AP** (Accept) | Received and accepted as a conformant delivery disclosure |
+| Schema-invalid, or a binding MUST unmet | **RE** (Reject) | Not accepted; response carries the validation error list |
+| Received and identified, validation deferred | **AB** (Acknowledge) | Received; not yet validated (agency review pending) |
 
-"Accepted" (AB) asserts exactly two things: **received** and **schema-valid +
+"Accept" (AP) asserts exactly two things: **received** and **schema-valid +
 binding-conformant.** It does **not** assert that the disclosure is complete,
-truthful, or audit-passed. Conflating schema-validity with assurance would be
-overclaiming; the MLR contract MUST keep them distinct (see section 11).
+truthful, or audit-passed. Note the codes are easy to transpose: **AP** is
+*Accept* (validated), **AB** is *Acknowledge* (received but NOT yet validated).
+Conflating schema-validity with assurance would be overclaiming; the MLR contract
+MUST keep them distinct (see section 11).
 
 ## 8. Validation
 
@@ -273,8 +278,11 @@ overclaiming; the MLR contract MUST keep them distinct (see section 11).
 The binding's trust story is **layered**, and the layers MUST NOT be conflated:
 
 - **Transport layer (Peppol-provided).** Registered, verified participants;
-  signed, non-repudiable AS4 messages; encrypted point-to-point transmission.
-  This proves *who sent it and that it arrived unaltered.*
+  signed, non-repudiable AS4 messages, transmitted over TLS between access points.
+  (The four-corner model is not end-to-end encrypted: the two access points see
+  the payload, so payload-level confidentiality for commercially sensitive
+  delivery data is a separate consideration.) This proves *who sent it and that
+  it arrived unaltered.*
 - **Content layer (sender-provided, out of band of this binding).** On the
   Demiton reference sender, the package is identity-bound, audited, derived from
   systems of record, and emitted only under recorded consent through a disclosure
@@ -285,7 +293,7 @@ The binding's trust story is **layered**, and the layers MUST NOT be conflated:
 
 This binding therefore makes a deliberately modest transport-level claim and
 points to the content-layer assurance rather than asserting it in-band. A
-conforming receiver MUST NOT treat an `AB` MLR as an assurance verdict (section 7, section 11).
+conforming receiver MUST NOT treat an `AP` MLR as an assurance verdict (section 7, section 11).
 
 ## 10. Snapshot and transaction semantics
 
@@ -302,7 +310,11 @@ The binding reconciles them as follows:
   greater than the latest it holds for that project.
 - **Disclosure kind is derived from state, not a separate field:**
   - `status` ∈ {`identification`, `preparation`, `implementation`} with no
-    `completion` object → **progress disclosure** (interim).
+    `completion` object → **progress disclosure** (interim). (The OC4IDS
+    `projectStatus` codelist also has `maintenance`, `decommissioning`,
+    `decommissioned` and `cancelled`; this draft normatively covers only the
+    identification-to-completion arc: `cancelled` terminates without a completion
+    object, and `maintenance`/`decommissioning` snapshots are out of scope here.)
   - `status` = `completion` with a populated `completion` object -> **completion
     disclosure** (terminal). After a completion disclosure for a project,
     a sender SHOULD NOT send further snapshots except corrections (a new
@@ -327,7 +339,7 @@ A **conforming receiver** MUST:
 - map validation outcome to MLR status per section 7, keeping schema-validity distinct
   from assurance (section 9).
 
-Neither party may present an `AB` MLR as evidence that a disclosure is complete,
+Neither party may present an `AP` MLR as evidence that a disclosure is complete,
 truthful, or assured. "Conformant" means schema-valid and binding-valid - nothing
 more.
 
@@ -404,7 +416,8 @@ the disclosure rides in on.
 2. **Route A vs Route B** payload form (section 4.1): the central OpenPeppol question.
 3. **Real doctype/process identifiers** (section 5): issued via PIF under an Authority.
 4. **MLR status vocabulary** (section 7): confirm the exact code set a given Authority's
-   MLR/Business Message profile uses (AB/RE/AP or a numeric profile).
+   MLR/Business Message profile uses. This draft maps to UNCL4343 AP/AB/RE
+   (Accept/Acknowledge/Reject); confirm the exact code set the Authority requires.
 5. **Provenance extension** (section 4.5, section 9): whether agencies will accept a namespaced
    sender-provenance extension, or require strictly bare OC4IDS.
 6. **Multi-prime** (section 1): apportioning one project across multiple reporting

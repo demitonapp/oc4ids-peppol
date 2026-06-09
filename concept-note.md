@@ -20,19 +20,20 @@ AS4, and the four-corner model returns a signed delivery/acceptance receipt.
 That's a real pilot - bilateral and private, contractor to the one granting
 agency - with no OpenPeppol governance required up front.
 
-**Why it's credible.** OC4IDS is co-developed by the Open Contracting Partnership
-and CoST, endorsed by the G20, supported by the World Bank, aligned with the UN
-SDGs, and already built into national systems from Ukraine's reconstruction
+**Why it's credible.** OC4IDS is co-developed by the Open Contracting Partnership,
+CoST and Open Data Services; it implements the CoST disclosure approach (which the
+G20 endorsed and the World Bank supports) and aligns with the UN SDGs, and already built into national systems from Ukraine's reconstruction
 platform (DREAM) to Indonesia, Ghana and Honduras. Peppol has ~1.4M connected
-organisations across 98 countries, and AU/NZ already mandate it (PINT A-NZ,
-Trans-Tasman, with the ATO and MBIE as Authorities).
+organisations across 98 countries, and AU/NZ run it as their e-invoicing framework
+(PINT A-NZ, Trans-Tasman, with the ATO and MBIE as Authorities).
 
 **The differentiator (the trust answer).** The obvious objection is "why trust
 self-reported contractor data?" The answer is structural: the data is
 identity-bound, audited, and traces to source systems on the sender side, and
 Peppol adds verified-sender PKI and non-repudiation on the transport side. That is
-most of what assurance regimes exist to provide - delivered by construction rather
-than by manual audit.
+the provenance and integrity layer assurance regimes rely on - delivered by
+construction rather than manual audit, and complementary to substantive assurance
+rather than a replacement for it.
 
 **The coalition (who owns what).**
 - **Content / semantics: OCP + CoST** - they co-created OC4IDS; the co-authors and

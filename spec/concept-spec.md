@@ -48,9 +48,12 @@ machine-readable receipt.
   run access points; we add a document type rather than asking anyone to stand
   up a new endpoint.
 - **Four-corner = bilateral by design.** Contractor (C1) -> their access point
-  (C2) -> agency access point (C3) -> agency (C4). Point-to-point, signed,
-  encrypted. This matches the commercial-sensitivity constraint: it is a private
-  transmission to a named agency, not public publication.
+  (C2) -> agency access point (C3) -> agency (C4). Point-to-point and signed.
+  This fits the commercial-sensitivity constraint better than public publication:
+  it is a private transmission to a named agency rather than a file on a portal.
+  (The four-corner model is not end-to-end encrypted - the two access points see
+  the payload - so payload-level confidentiality, if needed, is a separate
+  consideration.)
 - **Acknowledgement is built in.** Transport Acknowledgement plus Message Level
   Response (accepted / rejected / delivered / failed) give the contractor a
   machine-readable receipt that the agency received and accepted the disclosure.
@@ -60,18 +63,21 @@ machine-readable receipt.
   verified; messages are signed and non-repudiable. Stacked on a contractor-side
   emission that is identity-bound and derived from systems of record, this yields
   end-to-end provenance: verified sender, signed transmission, agency receipt.
-  This is a large part of what CoST assurance exists to provide, delivered by the
-  transport layer.
-- **The contractor is already on the rail.** In AU/NZ e-invoicing is mandated, so
-  the winning contractor already holds a Peppol participant identifier (their ABN)
-  and already sends EN 16931 invoices to the same agencies through an access
-  point. The delivery disclosure is one more document type on a connection they
+  This covers the provenance and integrity layer that CoST assurance also relies
+  on (verified identity, non-repudiation); CoST's substantive assurance
+  (independent verification that the disclosed data is accurate and complete)
+  remains complementary and out of band.
+- **The contractor is already on the rail.** In AU/NZ, Peppol e-invoicing is well
+  established (all Australian Commonwealth agencies must be able to receive it, and
+  the NZ government likewise), so a contractor invoicing a government agency that
+  requires Peppol already holds a participant identifier (their ABN) and already
+  sends EN 16931 invoices through an access point. The delivery disclosure is one more document type on a connection they
   already operate, not a new network to join. That is the single biggest adoption
   lever this proposal has.
 
 The shared rail cuts both ways and is worth stating plainly. A contractor
 delivering on the platform can be brought onto Peppol first for the thing
-government already mandates and the contractor already has to do, namely send
+government increasingly requires and the contractor already does, namely send
 compliant e-invoices over Peppol. Once that connection exists, the OC4IDS delivery
 disclosure rides the very same participant identity and the very same access
 point: a second document type, sent at delivery milestones and completion,
@@ -99,7 +105,7 @@ Key facts that shape the path:
   Managing Committee, work groups), with Peppol Authorities able to sponsor
   specifications. Working materials are member-restricted.
 - **Precedent exists** for Peppol expanding beyond invoicing: the logistics
-  domain (despatch/transport messages on UBL/ISO) shows the network and
+  domain (despatch/transport messages on UBL) shows the network and
   governance can take on new document families.
 
 ## 5. Technical sketch (open design questions, not settled answers)

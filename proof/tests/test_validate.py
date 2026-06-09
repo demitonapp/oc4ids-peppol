@@ -19,7 +19,7 @@ class TestInvalidSuite(unittest.TestCase):
     EXPECTED = {
         "bad-version": "version: must be '0.9'",
         "two-projects": "exactly one project",
-        "missing-ocid": "summary.ocid is required",
+        "missing-ocid": "OCID (ocds-... prefix) is required",
         "completion-cost-overrun": "non-schema field",
         "completion-missing": "requires a populated completion",
         "bad-nature": "contractNature",

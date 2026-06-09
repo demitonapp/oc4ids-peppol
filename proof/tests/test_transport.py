@@ -20,7 +20,7 @@ class TestMockTransport(unittest.TestCase):
         receipt = MockTransport().send(_sbd(self.valid))
         self.assertTrue(receipt.transport_ack)
         self.assertTrue(receipt.mlr.accepted)
-        self.assertEqual(receipt.mlr.status, "AB")
+        self.assertEqual(receipt.mlr.status, "AP")
 
     def test_invalid_package_rejected_with_errors(self):
         bad = load_package(INVALID / "bad-nature.json")
@@ -45,6 +45,18 @@ class TestMockTransport(unittest.TestCase):
         self.assertTrue(second.duplicate)
         self.assertEqual(second.mlr.status, first.mlr.status)
 
+    def test_same_uri_different_content_is_not_a_cached_accept(self):
+        # Idempotency is content-aware: a changed payload reusing a uri must be
+        # validated afresh, not returned as the earlier accept.
+        transport = MockTransport()
+        first = transport.send(_sbd(self.valid))
+        self.assertEqual(first.mlr.status, "AP")
+        tampered = copy.deepcopy(self.valid)
+        tampered["projects"][0]["contractingProcesses"][0]["summary"]["nature"] = ["works"]
+        receipt = transport.send(_sbd(tampered))
+        self.assertFalse(receipt.duplicate)
+        self.assertEqual(receipt.mlr.status, "RE")
+
     def test_supersession_rejects_non_increasing_publisheddate(self):
         transport = MockTransport()
         transport.send(_sbd(self.valid))  # publishedDate 2026-06-10
@@ -62,7 +74,7 @@ class TestMockTransport(unittest.TestCase):
         newer["uri"] = self.valid["uri"] + "/newer"
         newer["publishedDate"] = "2026-09-01T00:00:00Z"
         receipt = transport.send(_sbd(newer))
-        self.assertEqual(receipt.mlr.status, "AB")
+        self.assertEqual(receipt.mlr.status, "AP")
 
 
 if __name__ == "__main__":

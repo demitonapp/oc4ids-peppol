@@ -1,6 +1,13 @@
 """Map a validation outcome to a Peppol Message Level Response (binding spec 7).
 
-``accepted`` (AB) asserts exactly two things: received AND schema-valid +
+The status codes are the UN/CEFACT code list 4343 (UNCL4343) subset used by the
+Peppol BIS Message Level Response (transaction T71):
+
+* ``AP`` Accept       - received and passed validation (schema-valid + binding-conformant).
+* ``AB`` Acknowledge  - received and identified, but validation NOT yet performed (deferred).
+* ``RE`` Reject       - received but failed validation.
+
+``AP`` (Accept) asserts exactly two things: received AND schema-valid +
 binding-conformant. It does NOT assert that the disclosure is complete, truthful,
 or assured (binding spec 7, 9, 11). This mapping keeps those strictly separate.
 """
@@ -11,10 +18,9 @@ from dataclasses import dataclass, field
 
 from .validate import ValidationResult
 
-# Peppol Message Level Response business status codes used by this binding.
-ACCEPTED = "AB"  # received and schema-valid + binding-conformant
-REJECTED = "RE"  # not accepted; carries the validation errors
-PENDING = "AP"  # received and valid, business sign-off deferred
+ACCEPTED = "AP"      # Accept: received and schema-valid + binding-conformant
+REJECTED = "RE"      # Reject: received but failed OC4IDS / binding validation
+ACKNOWLEDGED = "AB"  # Acknowledge: received, validation deferred (not yet validated)
 
 
 @dataclass
