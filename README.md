@@ -1,0 +1,98 @@
+# OC4IDS over Peppol
+
+**A proposal to carry infrastructure project-delivery disclosure (OC4IDS) as a
+Peppol document type — so a contractor who wins a public tender and delivers can
+send the granting agency a machine-readable record of what was built, what it
+cost, and how it performed, over the rails government already runs.**
+
+> **Status: discussion draft (v0.1).** This is a *proposal and a pilot concept*,
+> not an endorsed standard. It has not been adopted by OpenPeppol, the Open
+> Contracting Partnership, CoST, or any Peppol Authority. "Compliant" here means
+> schema-valid, not comprehensive. Nothing in this repository should be read as
+> "we built the standard."
+
+---
+
+## The gap this fills
+
+Government publishes the **front** of the contracting lifecycle as open data —
+tender and award — through [OCDS](https://standard.open-contracting.org/). The
+**back half** (what was actually delivered) comes back as PDFs nobody can query.
+
+- [**OC4IDS**](https://standard.open-contracting.org/infrastructure/) is the
+  standard built for that back half: project identification through completion.
+- [**Peppol**](https://peppol.org/) is a four-corner transport government already
+  operates for e-invoicing — verified senders, signed messages, delivery
+  receipts, capability discovery.
+
+Neither OC4IDS nor OCDS is a *transport*. They are file formats you expose at a
+URL. There is no standardised, acknowledged, party-to-party **submission**
+channel for infrastructure-delivery disclosure. That is the gap this proposes to
+close — by binding OC4IDS as a payload to the Peppol rails.
+
+## How it works (the on-ramp)
+
+You do not need to change the Peppol standard to start. Peppol supports
+**bilaterally-agreed document types**: a willing agency registers the OC4IDS
+doctype in its SMP, a sending access point transmits it over AS4, and the
+four-corner model returns a signed delivery/acceptance receipt (a Message Level
+Response). That is a real, private pilot — contractor to the one granting agency
+— with no OpenPeppol governance required up front.
+
+## Why this is credible
+
+- **OC4IDS** is co-developed by the Open Contracting Partnership and CoST,
+  endorsed by the G20, supported by the World Bank, and already built into
+  national systems (Ukraine's DREAM reconstruction platform, Indonesia, Ghana,
+  Honduras).
+- **Peppol** has ~1.4M connected organisations across 98 countries; AU and NZ
+  already mandate it (PINT A-NZ, Trans-Tasman, with the ATO and MBIE as
+  Authorities).
+
+## The trust answer
+
+The obvious objection is *"why trust self-reported contractor data?"* The answer
+is structural: on the sender side the data is identity-bound, audited, and traces
+to systems of record; on the transport side Peppol adds verified-sender PKI and
+non-repudiation. That is most of what assurance regimes exist to provide,
+delivered by construction rather than by manual audit after the fact.
+
+## Who owns what
+
+No single body can grant this. It needs two standards owners plus an instigator:
+
+| Role | Party |
+|---|---|
+| Content / semantics (the OC4IDS payload) | **OCP + CoST** — the co-authors and credibility anchors |
+| Transport / governance (the binding + doctype registration) | **OpenPeppol + a Peppol Authority** |
+| Instigator / reference implementation | **Demiton** — author the spec, build the proof, run the pilot, broker the coalition |
+
+CoST cannot carry a document type through Peppol governance — it is not a Peppol
+body. Being precise about this is part of the honest-coalition story.
+
+## Repository contents
+
+| Path | What it is |
+|---|---|
+| [`spec/concept-spec.md`](spec/concept-spec.md) | The full concept spec and adoption proposal (sections 1–9) |
+| [`concept-note.md`](concept-note.md) | The one-page concept note — the attachable summary |
+| [`proof/`](proof/) | Reference-binding scaffold: emit a schema-valid OC4IDS package and transmit it over AS4 with an MLR receipt |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How OCP, CoST, OpenPeppol, Peppol Authorities, and agencies can engage |
+
+## Engaging with this proposal
+
+This is an open invitation to the standards' own stewards. If you work with OCP,
+CoST, OpenPeppol, a Peppol Authority, or a transport/infrastructure agency, see
+[`CONTRIBUTING.md`](CONTRIBUTING.md). The intent is co-authorship on the content
+side and sponsorship on the transport side — not a unilateral standard.
+
+## Licensing
+
+- **Documentation** (`spec/`, `concept-note.md`, this README): [CC BY 4.0](LICENSE-docs)
+  — quote and adapt freely with attribution, matching how OCDS and OC4IDS are licensed.
+- **Code** (`proof/`): [Apache License 2.0](LICENSE).
+
+---
+
+Maintained by [Demiton](https://demiton.io) as the instigating implementer. A
+companion to Demiton's broader work on identity-bound, audited delivery data.
