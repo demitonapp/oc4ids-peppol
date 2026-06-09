@@ -62,6 +62,23 @@ machine-readable receipt.
   end-to-end provenance: verified sender, signed transmission, agency receipt.
   This is a large part of what CoST assurance exists to provide, delivered by the
   transport layer.
+- **The contractor is already on the rail.** In AU/NZ e-invoicing is mandated, so
+  the winning contractor already holds a Peppol participant identifier (their ABN)
+  and already sends EN 16931 invoices to the same agencies through an access
+  point. The delivery disclosure is one more document type on a connection they
+  already operate, not a new network to join. That is the single biggest adoption
+  lever this proposal has.
+
+The shared rail cuts both ways and is worth stating plainly. A contractor
+delivering on the platform can be brought onto Peppol first for the thing
+government already mandates and the contractor already has to do, namely send
+compliant e-invoices over Peppol. Once that connection exists, the OC4IDS delivery
+disclosure rides the very same participant identity and the very same access
+point: a second document type, sent at delivery milestones and completion,
+alongside the invoices. "We already invoice this agency over Peppol; the delivery
+record goes the same way" is a far easier ask than standing up anything new. The
+e-invoicing capability is therefore both a product surface in its own right and
+the on-ramp that makes the disclosure incremental.
 
 ## 4. Coalition and governance model (the honest path)
 
@@ -171,7 +188,7 @@ broader than the transport agencies:
 
 - **The Peppol / e-invoicing side of government**: Finance and the Peppol
   Authorities (the ATO in AU, MBIE in NZ). They own the rails. (Confirm which
-  body owns a non-invoice Peppol doctype in each jurisdiction — it may be Finance,
+  body owns a non-invoice Peppol doctype in each jurisdiction - it may be Finance,
   not only the tax authority.)
 - **OCP and CoST**: the content co-authors and credibility anchors.
 - **Transport / infrastructure agencies**: the consumers of the delivery data and

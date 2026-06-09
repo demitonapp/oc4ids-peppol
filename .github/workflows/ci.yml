@@ -1,0 +1,42 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+defaults:
+  run:
+    working-directory: proof
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Set up Python
+        run: uv python install 3.11
+
+      - name: Sync (with dev extras)
+        run: uv sync --extra dev
+
+      - name: Lint
+        run: uv run ruff check src tests
+
+      - name: Typecheck
+        run: uv run mypy src
+
+      - name: Unit tests
+        run: uv run python -m unittest discover -s tests -v
+
+      - name: Validate every example fixture (none may drift out of conformance)
+        run: |
+          set -e
+          for f in examples/*.json; do
+            echo "validating $f"
+            uv run oc4ids-peppol validate "$f"
+          done

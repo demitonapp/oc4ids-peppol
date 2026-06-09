@@ -1,25 +1,25 @@
 # Contributing & engaging
 
 This is an open standards proposal. It is **instigated** by Demiton but it is not
-meant to stay Demiton's — the whole point is co-authorship with the standards'
+meant to stay Demiton's - the whole point is co-authorship with the standards'
 stewards and sponsorship by the bodies that own the rails. Engagement from the
 following is actively sought:
 
-- **Open Contracting Partnership (OCP) and CoST** — as the co-authors of OC4IDS,
+- **Open Contracting Partnership (OCP) and CoST** - as the co-authors of OC4IDS,
   on the content/semantics side: what a delivery-disclosure payload should
   contain, and lending OC4IDS stewardship.
 - **OpenPeppol and Peppol Authorities** (e.g. the ATO in Australia, MBIE in New
-  Zealand, and the finance ministries that may own non-invoice doctypes) — on the
+  Zealand, and the finance ministries that may own non-invoice doctypes) - on the
   transport/governance side: the binding and document-type registration through
   the Peppol Interoperability Framework.
-- **Transport and infrastructure agencies** — as the consumers of the delivery
+- **Transport and infrastructure agencies** - as the consumers of the delivery
   data and potential bilateral-pilot partners.
-- **Access point operators** — anyone able to register a bilateral document type
+- **Access point operators** - anyone able to register a bilateral document type
   in an SMP and carry an AS4 transmission for a pilot.
 
 ## How to engage
 
-- **Open an issue** to discuss any part of the proposal — the gap framing, the
+- **Open an issue** to discuss any part of the proposal - the gap framing, the
   coalition/ownership model, the technical binding, or pilot interest.
 - **Open a pull request** to refine the spec or the reference binding. Substantive
   changes to the spec should preserve its honest-caveats register (Section 8): no

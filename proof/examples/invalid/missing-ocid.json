@@ -1,0 +1,41 @@
+{
+  "version": "0.9",
+  "uri": "https://example-contractor.test/oc4ids/CP-EXAMPLE-001/2026-03-01",
+  "publishedDate": "2026-03-01T00:00:00Z",
+  "publisher": {
+    "name": "Example Civil Contractor Pty Ltd",
+    "scheme": "AU-ABN",
+    "uid": "00000000000"
+  },
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "projects": [
+    {
+      "id": "CP-EXAMPLE-001",
+      "title": "Example Bridge Replacement",
+      "status": "implementation",
+      "period": {
+        "startDate": "2025-02-01T00:00:00Z",
+        "endDate": "2026-05-30T00:00:00Z"
+      },
+      "sector": [
+        "transport"
+      ],
+      "contractingProcesses": [
+        {
+          "id": "cp-1",
+          "summary": {
+            "nature": [
+              "construction"
+            ],
+            "status": "active",
+            "contractValue": {
+              "amount": 8050000,
+              "currency": "AUD"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "_comment": "CRAFTED-INVALID fixture: missing-ocid. Expected to FAIL validation."
+}

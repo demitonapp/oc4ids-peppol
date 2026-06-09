@@ -1,11 +1,12 @@
 {
-  "_comment": "Illustrative OC4IDS project package for the delivery-disclosure binding. Schema-shaped against OC4IDS v0.9.5; values are fictional. This is a documentation sample, not validated test data. The 'completion' object is the terminal payload a contractor sends when the asset is delivered.",
-  "version": "0.9.5",
-  "uri": "https://example-agency.gov/oc4ids/CP-EXAMPLE-001",
+  "_comment": "Illustrative bare OC4IDS project package (completion disclosure). OC4IDS v0.9.5; values are fictional. Documentation fixture, validated in CI by the proof's validator. The 'completion' object is the terminal payload a contractor sends when the asset is delivered. Note version is '0.9' (major.minor) and status is 'completion' (the codelist code).",
+  "version": "0.9",
+  "uri": "https://example-contractor.test/oc4ids/CP-EXAMPLE-001/2026-06-10",
   "publishedDate": "2026-06-10T00:00:00Z",
   "publisher": {
     "name": "Example Civil Contractor Pty Ltd",
-    "uid": "ABN:00000000000"
+    "scheme": "AU-ABN",
+    "uid": "00000000000"
   },
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "projects": [
@@ -13,16 +14,17 @@
       "id": "CP-EXAMPLE-001",
       "title": "Example Bridge Replacement",
       "description": "Replacement of a single-span road bridge including approaches.",
-      "status": "completed",
+      "status": "completion",
       "period": {
         "startDate": "2025-02-01T00:00:00Z",
         "endDate": "2026-05-30T00:00:00Z"
       },
-      "sector": ["transport.roads"],
+      "sector": ["transport"],
       "type": "rehabilitation",
       "purpose": "Restore load capacity and flood immunity on a regional freight route.",
       "locations": [
         {
+          "id": "loc-1",
           "description": "Regional NSW",
           "geometry": { "type": "Point", "coordinates": [153.0, -28.0] }
         }
@@ -35,7 +37,7 @@
         {
           "id": "agency-1",
           "name": "Example Transport Agency",
-          "roles": ["procuringEntity", "publicAuthority"]
+          "roles": ["publicAuthority", "procuringEntity"]
         },
         {
           "id": "contractor-1",
@@ -47,29 +49,21 @@
       "contractingProcesses": [
         {
           "id": "cp-1",
-          "_comment": "Linkage back to the OCDS record the agency already published.",
           "summary": {
             "ocid": "ocds-EXAMPLE-0001",
             "title": "Example Bridge Replacement - Construct Only",
-            "nature": ["works"],
-            "tender": {
-              "value": { "amount": 8000000, "currency": "AUD" },
-              "procurementMethod": "open"
-            },
+            "nature": ["construction"],
+            "status": "closed",
             "contractValue": { "amount": 8050000, "currency": "AUD" }
           }
         }
       ],
       "completion": {
-        "_comment": "The terminal disclosure: what was actually delivered vs what was planned.",
         "endDate": "2026-05-30T00:00:00Z",
         "finalValue": { "amount": 8460000, "currency": "AUD" },
         "finalScope": "Single-span bridge replaced; approaches reconstructed; one additional culvert added under variation.",
-        "finalScopeDetails": [
-          { "id": "var-1", "title": "Additional culvert", "description": "Flood-immunity variation approved by agency." }
-        ],
-        "costOverrun": { "amount": 410000, "currency": "AUD" },
-        "dateModified": "2026-06-10T00:00:00Z"
+        "finalScopeDetails": "Flood-immunity culvert added by approved variation VAR-1.",
+        "finalValueDetails": "Final value AUD 8.46M vs contract AUD 8.05M; AUD 0.41M variance from the approved flood-immunity culvert variation and minor approach quantities."
       }
     }
   ]

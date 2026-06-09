@@ -1,4 +1,4 @@
-# Peppol envelope — sketch
+# Peppol envelope - sketch
 
 A non-normative sketch of how an OC4IDS project-delivery package would ride the
 Peppol four-corner network. This illustrates intent; it is **not** a registered
@@ -77,6 +77,6 @@ resolve.
 
 - The `Standard` / document-type / process identifiers are placeholders. Real ones
   are registered through OpenPeppol's process under a sponsoring Peppol Authority.
-- The payload-form decision (raw JSON vs UBL profile) is open — see spec 5.1.
+- The payload-form decision (raw JSON vs UBL profile) is open - see spec 5.1.
 - A bilateral pilot can use a bilaterally-agreed doctype registered only in the
   participating agency's SMP, without OpenPeppol governance up front.
