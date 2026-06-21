@@ -1,0 +1,111 @@
+{
+  "uri": "https://demiton.io/snapshots/bridgeworks-bwg-2025-003-cherbourg-wtp",
+  "version": "0.9",
+  "publishedDate": "2026-06-22T00:00:00Z",
+  "publisher": {
+    "name": "Bridgeworks Group Pty Ltd",
+    "uri": "https://demiton.io/"
+  },
+  "projects": [
+    {
+      "id": "bridgeworks-bwg-2025-003-cherbourg-wtp",
+      "title": "DLGWV2025-0153 Cherbourg Water Treatment Plant Construction",
+      "description": "Construction of the Cherbourg water treatment plant (structural concrete, pipework, site establishment).",
+      "status": "implementation",
+      "type": "construction",
+      "sector": [
+        "waterAndWaste",
+        "demiton:civil.geotechnical"
+      ],
+      "period": {
+        "startDate": "2025-08-01T00:00:00Z",
+        "durationInDays": 540
+      },
+      "locations": [
+        {
+          "id": "bridgeworks-bwg-2025-003-cherbourg-wtp-loc-1",
+          "description": "Cherbourg, Queensland",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              151.948,
+              -26.29
+            ]
+          }
+        }
+      ],
+      "parties": [
+        {
+          "id": "bridgeworks",
+          "name": "Bridgeworks Group Pty Ltd",
+          "roles": [
+            "supplier",
+            "demiton:headContractor"
+          ],
+          "identifier": {
+            "scheme": "AU-ABN",
+            "id": "83167229410",
+            "legalName": "Bridgeworks Group Pty Ltd"
+          }
+        },
+        {
+          "id": "buyer",
+          "name": "Department of Local Government, Water and Volunteers (Queensland)",
+          "roles": [
+            "buyer",
+            "procuringEntity"
+          ]
+        }
+      ],
+      "budget": {
+        "amount": {
+          "amount": 3400000.0,
+          "currency": "AUD"
+        },
+        "approvalDate": "2025-08-01T00:00:00Z",
+        "description": "Awarded contract value (head contract)."
+      },
+      "metrics": [
+        {
+          "id": "bridgeworks-bwg-2025-003-cherbourg-wtp-physical-progress",
+          "title": "Physical progress",
+          "description": "Self-reported physical completion, derived from site allocations and timesheets in Demiton Civil Memory.",
+          "observations": [
+            {
+              "id": "bridgeworks-bwg-2025-003-cherbourg-wtp-progress-2026-06",
+              "measure": 28.8,
+              "unit": {
+                "name": "percent"
+              },
+              "period": {
+                "startDate": "2026-06-22T00:00:00Z",
+                "endDate": "2026-06-22T00:00:00Z"
+              },
+              "notes": "Cumulative physical progress at reporting date."
+            }
+          ]
+        }
+      ],
+      "contractingProcesses": [
+        {
+          "id": "ocds-bwgqld-2025-003",
+          "suppliers": [
+            {
+              "id": "bridgeworks",
+              "name": "Bridgeworks Group Pty Ltd"
+            }
+          ],
+          "contractValue": {
+            "amount": 3400000.0,
+            "currency": "AUD"
+          },
+          "awardedDate": "2025-06-01",
+          "description": "DLGWV2025-0153 Cherbourg Water Treatment Plant Construction",
+          "title": "DLGWV2025-0153 Cherbourg Water Treatment Plant Construction",
+          "status": "active",
+          "ocds_stage": "implementation"
+        }
+      ]
+    }
+  ]
+}

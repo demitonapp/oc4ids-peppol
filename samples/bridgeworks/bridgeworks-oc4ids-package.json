@@ -1,0 +1,311 @@
+{
+  "uri": "https://demiton.io/snapshots/bridgeworks-civil-portfolio",
+  "version": "0.9",
+  "publishedDate": "2026-06-22T00:00:00Z",
+  "publisher": {
+    "name": "Bridgeworks Group Pty Ltd",
+    "uri": "https://demiton.io"
+  },
+  "projects": [
+    {
+      "id": "bridgeworks-bwg-2025-001-emerald-street",
+      "title": "RFT260051 Emerald Street Rejuvenation",
+      "description": "Road, pavement and streetscape rejuvenation works at Emerald (Egerton/Yamala), Central Highlands.",
+      "status": "implementation",
+      "type": "construction",
+      "sector": [
+        "transport.road",
+        "demiton:civil.earthworks"
+      ],
+      "period": {
+        "startDate": "2025-07-01T00:00:00Z",
+        "durationInDays": 540
+      },
+      "locations": [
+        {
+          "id": "bridgeworks-bwg-2025-001-emerald-street-loc-1",
+          "description": "Emerald, Central Highlands, Queensland",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              148.158,
+              -23.527
+            ]
+          }
+        }
+      ],
+      "parties": [
+        {
+          "id": "bridgeworks",
+          "name": "Bridgeworks Group Pty Ltd",
+          "roles": [
+            "supplier",
+            "demiton:headContractor"
+          ],
+          "identifier": {
+            "scheme": "AU-ABN",
+            "id": "83167229410",
+            "legalName": "Bridgeworks Group Pty Ltd"
+          }
+        },
+        {
+          "id": "buyer",
+          "name": "Central Highlands Regional Council",
+          "roles": [
+            "buyer",
+            "procuringEntity"
+          ]
+        }
+      ],
+      "budget": {
+        "amount": {
+          "amount": 2850000.0,
+          "currency": "AUD"
+        },
+        "approvalDate": "2025-07-01T00:00:00Z",
+        "description": "Awarded contract value (head contract)."
+      },
+      "metrics": [
+        {
+          "id": "bridgeworks-bwg-2025-001-emerald-street-physical-progress",
+          "title": "Physical progress",
+          "description": "Self-reported physical completion, derived from site allocations and timesheets in Demiton Civil Memory.",
+          "observations": [
+            {
+              "id": "bridgeworks-bwg-2025-001-emerald-street-progress-2026-06",
+              "measure": 56.8,
+              "unit": {
+                "name": "percent"
+              },
+              "period": {
+                "startDate": "2026-06-22T00:00:00Z",
+                "endDate": "2026-06-22T00:00:00Z"
+              },
+              "notes": "Cumulative physical progress at reporting date."
+            }
+          ]
+        }
+      ],
+      "contractingProcesses": [
+        {
+          "id": "ocds-bwgqld-2025-001",
+          "suppliers": [
+            {
+              "id": "bridgeworks",
+              "name": "Bridgeworks Group Pty Ltd"
+            }
+          ],
+          "contractValue": {
+            "amount": 2850000.0,
+            "currency": "AUD"
+          },
+          "awardedDate": "2025-05-01",
+          "description": "RFT260051 Emerald Street Rejuvenation",
+          "title": "RFT260051 Emerald Street Rejuvenation",
+          "status": "active",
+          "ocds_stage": "implementation"
+        }
+      ]
+    },
+    {
+      "id": "bridgeworks-bwg-2025-002-moore-park-beach",
+      "title": "TEN/2963 Coastal Protection Works, Moore Park Beach",
+      "description": "Coastal protection / rock armour and embankment restoration works at Moore Park Beach, Bundaberg.",
+      "status": "implementation",
+      "type": "construction",
+      "sector": [
+        "naturalResources.floodProtection",
+        "demiton:civil.retainingStructure"
+      ],
+      "period": {
+        "startDate": "2025-07-01T00:00:00Z",
+        "durationInDays": 540
+      },
+      "locations": [
+        {
+          "id": "bridgeworks-bwg-2025-002-moore-park-beach-loc-1",
+          "description": "Moore Park Beach, Bundaberg, Queensland",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              152.226,
+              -24.708
+            ]
+          }
+        }
+      ],
+      "parties": [
+        {
+          "id": "bridgeworks",
+          "name": "Bridgeworks Group Pty Ltd",
+          "roles": [
+            "supplier",
+            "demiton:headContractor"
+          ],
+          "identifier": {
+            "scheme": "AU-ABN",
+            "id": "83167229410",
+            "legalName": "Bridgeworks Group Pty Ltd"
+          }
+        },
+        {
+          "id": "buyer",
+          "name": "Bundaberg Regional Council",
+          "roles": [
+            "buyer",
+            "procuringEntity"
+          ]
+        }
+      ],
+      "budget": {
+        "amount": {
+          "amount": 3200000.0,
+          "currency": "AUD"
+        },
+        "approvalDate": "2025-07-01T00:00:00Z",
+        "description": "Awarded contract value (head contract)."
+      },
+      "metrics": [
+        {
+          "id": "bridgeworks-bwg-2025-002-moore-park-beach-physical-progress",
+          "title": "Physical progress",
+          "description": "Self-reported physical completion, derived from site allocations and timesheets in Demiton Civil Memory.",
+          "observations": [
+            {
+              "id": "bridgeworks-bwg-2025-002-moore-park-beach-progress-2026-06",
+              "measure": 45.6,
+              "unit": {
+                "name": "percent"
+              },
+              "period": {
+                "startDate": "2026-06-22T00:00:00Z",
+                "endDate": "2026-06-22T00:00:00Z"
+              },
+              "notes": "Cumulative physical progress at reporting date."
+            }
+          ]
+        }
+      ],
+      "contractingProcesses": [
+        {
+          "id": "ocds-bwgqld-2025-002",
+          "suppliers": [
+            {
+              "id": "bridgeworks",
+              "name": "Bridgeworks Group Pty Ltd"
+            }
+          ],
+          "contractValue": {
+            "amount": 3200000.0,
+            "currency": "AUD"
+          },
+          "awardedDate": "2025-05-15",
+          "description": "TEN/2963 Coastal Protection Works, Moore Park Beach",
+          "title": "TEN/2963 Coastal Protection Works, Moore Park Beach",
+          "status": "active",
+          "ocds_stage": "implementation"
+        }
+      ]
+    },
+    {
+      "id": "bridgeworks-bwg-2025-003-cherbourg-wtp",
+      "title": "DLGWV2025-0153 Cherbourg Water Treatment Plant Construction",
+      "description": "Construction of the Cherbourg water treatment plant (structural concrete, pipework, site establishment).",
+      "status": "implementation",
+      "type": "construction",
+      "sector": [
+        "waterAndWaste",
+        "demiton:civil.geotechnical"
+      ],
+      "period": {
+        "startDate": "2025-08-01T00:00:00Z",
+        "durationInDays": 540
+      },
+      "locations": [
+        {
+          "id": "bridgeworks-bwg-2025-003-cherbourg-wtp-loc-1",
+          "description": "Cherbourg, Queensland",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              151.948,
+              -26.29
+            ]
+          }
+        }
+      ],
+      "parties": [
+        {
+          "id": "bridgeworks",
+          "name": "Bridgeworks Group Pty Ltd",
+          "roles": [
+            "supplier",
+            "demiton:headContractor"
+          ],
+          "identifier": {
+            "scheme": "AU-ABN",
+            "id": "83167229410",
+            "legalName": "Bridgeworks Group Pty Ltd"
+          }
+        },
+        {
+          "id": "buyer",
+          "name": "Department of Local Government, Water and Volunteers (Queensland)",
+          "roles": [
+            "buyer",
+            "procuringEntity"
+          ]
+        }
+      ],
+      "budget": {
+        "amount": {
+          "amount": 3400000.0,
+          "currency": "AUD"
+        },
+        "approvalDate": "2025-08-01T00:00:00Z",
+        "description": "Awarded contract value (head contract)."
+      },
+      "metrics": [
+        {
+          "id": "bridgeworks-bwg-2025-003-cherbourg-wtp-physical-progress",
+          "title": "Physical progress",
+          "description": "Self-reported physical completion, derived from site allocations and timesheets in Demiton Civil Memory.",
+          "observations": [
+            {
+              "id": "bridgeworks-bwg-2025-003-cherbourg-wtp-progress-2026-06",
+              "measure": 28.8,
+              "unit": {
+                "name": "percent"
+              },
+              "period": {
+                "startDate": "2026-06-22T00:00:00Z",
+                "endDate": "2026-06-22T00:00:00Z"
+              },
+              "notes": "Cumulative physical progress at reporting date."
+            }
+          ]
+        }
+      ],
+      "contractingProcesses": [
+        {
+          "id": "ocds-bwgqld-2025-003",
+          "suppliers": [
+            {
+              "id": "bridgeworks",
+              "name": "Bridgeworks Group Pty Ltd"
+            }
+          ],
+          "contractValue": {
+            "amount": 3400000.0,
+            "currency": "AUD"
+          },
+          "awardedDate": "2025-06-01",
+          "description": "DLGWV2025-0153 Cherbourg Water Treatment Plant Construction",
+          "title": "DLGWV2025-0153 Cherbourg Water Treatment Plant Construction",
+          "status": "active",
+          "ocds_stage": "implementation"
+        }
+      ]
+    }
+  ]
+}
