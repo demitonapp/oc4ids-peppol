@@ -80,6 +80,7 @@ body. Being precise about this is part of the honest-coalition story.
 | [`concept-note.md`](concept-note.md) | The one-page concept note - the attachable summary |
 | [`IMPLEMENTATION-PLAN.md`](IMPLEMENTATION-PLAN.md) | The milestone-by-milestone plan for building the reference proof |
 | [`proof/`](proof/) | Reference-binding implementation: validate a bare OC4IDS package, wrap it for Peppol, transmit over AS4, capture the MLR receipt |
+| [`samples/bridgeworks/`](samples/bridgeworks/) | Sample OC4IDS v0.9.5 packages emitted from a contractor's delivery data (the payload this binding carries), binding-valid against the proof validator |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How OCP, CoST, OpenPeppol, Peppol Authorities, and agencies can engage |
 
 ## Run the proof

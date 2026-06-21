@@ -1,0 +1,111 @@
+{
+  "uri": "https://demiton.io/snapshots/bridgeworks-bwg-2025-002-moore-park-beach",
+  "version": "0.9",
+  "publishedDate": "2026-06-22T00:00:00Z",
+  "publisher": {
+    "name": "Bridgeworks Group Pty Ltd",
+    "uri": "https://demiton.io/"
+  },
+  "projects": [
+    {
+      "id": "bridgeworks-bwg-2025-002-moore-park-beach",
+      "title": "TEN/2963 Coastal Protection Works, Moore Park Beach",
+      "description": "Coastal protection / rock armour and embankment restoration works at Moore Park Beach, Bundaberg.",
+      "status": "implementation",
+      "type": "construction",
+      "sector": [
+        "naturalResources.floodProtection",
+        "demiton:civil.retainingStructure"
+      ],
+      "period": {
+        "startDate": "2025-07-01T00:00:00Z",
+        "durationInDays": 540
+      },
+      "locations": [
+        {
+          "id": "bridgeworks-bwg-2025-002-moore-park-beach-loc-1",
+          "description": "Moore Park Beach, Bundaberg, Queensland",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              152.226,
+              -24.708
+            ]
+          }
+        }
+      ],
+      "parties": [
+        {
+          "id": "bridgeworks",
+          "name": "Bridgeworks Group Pty Ltd",
+          "roles": [
+            "supplier",
+            "demiton:headContractor"
+          ],
+          "identifier": {
+            "scheme": "AU-ABN",
+            "id": "83167229410",
+            "legalName": "Bridgeworks Group Pty Ltd"
+          }
+        },
+        {
+          "id": "buyer",
+          "name": "Bundaberg Regional Council",
+          "roles": [
+            "buyer",
+            "procuringEntity"
+          ]
+        }
+      ],
+      "budget": {
+        "amount": {
+          "amount": 3200000.0,
+          "currency": "AUD"
+        },
+        "approvalDate": "2025-07-01T00:00:00Z",
+        "description": "Awarded contract value (head contract)."
+      },
+      "metrics": [
+        {
+          "id": "bridgeworks-bwg-2025-002-moore-park-beach-physical-progress",
+          "title": "Physical progress",
+          "description": "Self-reported physical completion, derived from site allocations and timesheets in Demiton Civil Memory.",
+          "observations": [
+            {
+              "id": "bridgeworks-bwg-2025-002-moore-park-beach-progress-2026-06",
+              "measure": 45.6,
+              "unit": {
+                "name": "percent"
+              },
+              "period": {
+                "startDate": "2026-06-22T00:00:00Z",
+                "endDate": "2026-06-22T00:00:00Z"
+              },
+              "notes": "Cumulative physical progress at reporting date."
+            }
+          ]
+        }
+      ],
+      "contractingProcesses": [
+        {
+          "id": "ocds-bwgqld-2025-002",
+          "suppliers": [
+            {
+              "id": "bridgeworks",
+              "name": "Bridgeworks Group Pty Ltd"
+            }
+          ],
+          "contractValue": {
+            "amount": 3200000.0,
+            "currency": "AUD"
+          },
+          "awardedDate": "2025-05-15",
+          "description": "TEN/2963 Coastal Protection Works, Moore Park Beach",
+          "title": "TEN/2963 Coastal Protection Works, Moore Park Beach",
+          "status": "active",
+          "ocds_stage": "implementation"
+        }
+      ]
+    }
+  ]
+}
